@@ -408,3 +408,69 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) { .is-spinning .symbol-tile, .is-spinning .fp-meter i, .is-spinning .spin-button { animation: none !important; } }
+
+/* ================= KUDOKEN SHINOBI THEME ================= */
+/* Dark near-black blue, glowing blue tokens, red and gold masks. */
+.theme-kudoken-shinobi { background: #02060f; }
+.theme-kudoken-shinobi .fp-game {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(53,182,255,.20) 0%, transparent 55%),
+    linear-gradient(180deg, #071527 0%, #04101f 45%, #02060f 100%);
+}
+.theme-kudoken-shinobi .fp-top {
+  box-shadow:
+    inset 0 0 0 3px rgba(53,182,255,.65), inset 0 0 0 6px #0a1f38, inset 0 0 0 8px #e8b94e,
+    0 0 0 3px #04101f, 0 6px 0 3px #000, 0 0 26px 4px rgba(53,182,255,.45);
+}
+.theme-kudoken-shinobi .fp-top::after { box-shadow: inset 0 0 0 3px rgba(53,182,255,.5), inset 0 0 0 6px #0a1f38; }
+.theme-kudoken-shinobi .fp-bg-img { object-fit: cover; object-position: 50% 30%; filter: brightness(.75); }
+.theme-kudoken-shinobi .fp-ipo { right: 0; max-height: calc(var(--cab-w) * .62); filter: drop-shadow(0 0 18px rgba(53,182,255,.55)); }
+.theme-kudoken-shinobi .fp-tag { color: #cfeaff; -webkit-text-stroke: 4px #02060f; text-shadow: 0 2px 0 #02060f, 0 0 14px rgba(53,182,255,.8); }
+.theme-kudoken-shinobi .fp-tag-bot { color: #ff5a4a; }
+.theme-kudoken-shinobi .fp-logo { color: #eaf6ff; -webkit-text-stroke: 8px #02060f; filter: drop-shadow(0 0 16px rgba(53,182,255,.85)) drop-shadow(0 5px 0 #000); }
+.theme-kudoken-shinobi .fp-logo span:last-child { color: #35b6ff; }
+.theme-kudoken-shinobi .reel-frame {
+  background: radial-gradient(120% 90% at 50% 0%, #0d2748 0%, #06182e 60%, #030b18 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(53,182,255,.35), inset 0 6px 16px rgba(0,0,0,.7),
+    0 0 0 3px #0a1f38, 0 0 0 5px #35b6ff, 0 0 0 7px #04101f, 0 0 0 9px #e8b94e, 0 5px 0 9px #000,
+    0 0 28px 6px rgba(53,182,255,.35);
+}
+.theme-kudoken-shinobi .reel-column { background: #04101f; }
+.theme-kudoken-shinobi .symbol-tile { background: #050f1e; }
+.theme-kudoken-shinobi .symbol-tile::before { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--symbol-color, #35b6ff) 65%, transparent), inset 0 -4px 8px rgba(0,0,0,.5); }
+.theme-kudoken-shinobi .symbol-tile.is-winning { background: #0a2a4a; }
+.theme-kudoken-shinobi .symbol-tile.is-winning::after { box-shadow: inset 0 0 0 3px #02060f, inset 0 0 0 7px #35b6ff, inset 0 0 18px 8px rgba(53,182,255,.8); }
+.theme-kudoken-shinobi .message-bar { color: #cfeaff; text-shadow: 0 1px 0 #000, 0 0 12px rgba(53,182,255,.7); }
+.theme-kudoken-shinobi.is-win .message-bar { color: #ffe36a; }
+.theme-kudoken-shinobi .fp-deck {
+  background: linear-gradient(180deg, #0d2748 0%, #06182e 40%, #030b18 100%);
+  box-shadow: inset 0 3px 0 rgba(53,182,255,.45), inset 0 -4px 0 rgba(0,0,0,.6), 0 -1px 0 #35b6ff;
+}
+.theme-kudoken-shinobi .fp-stat strong { color: #eaf6ff; -webkit-text-stroke-color: #0a3a63; text-shadow: 0 0 14px rgba(53,182,255,.7); }
+.theme-kudoken-shinobi .fp-stat span { color: #9fd8ff; }
+.theme-kudoken-shinobi .fp-right strong { color: #35b6ff; }
+.theme-kudoken-shinobi .spin-button {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.3) 22%, rgba(255,255,255,0) 40%),
+    radial-gradient(circle at 50% 55%, #bdeaff 0%, #35b6ff 45%, #0f6fc4 72%, #083a6e 100%);
+  box-shadow:
+    inset 0 -8px 14px rgba(2,20,40,.55),
+    0 0 0 4px #dff3ff, 0 0 0 7px #35b6ff, 0 0 0 9px #04101f, 0 0 0 12px #e8b94e, 0 0 0 14px #04101f,
+    0 5px 0 14px #000,
+    0 0 30px 18px rgba(53,182,255,.5);
+}
+.theme-kudoken-shinobi .spin-button span { -webkit-text-stroke-color: #04101f; text-shadow: 0 3px 0 #04101f; }
+.theme-kudoken-shinobi .fp-pay {
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(53,182,255,.18) 0%, transparent 55%),
+    linear-gradient(180deg, #071527 0%, #02060f 100%);
+  box-shadow: 0 0 0 3px #0a1f38, 0 -6px 0 3px #35b6ff, 0 -9px 0 3px #04101f, 0 -11px 0 3px #e8b94e, inset 0 6px 0 rgba(53,182,255,.25);
+}
+.theme-kudoken-shinobi .fp-pay-title { color: #eaf6ff; -webkit-text-stroke-color: #02060f; text-shadow: 0 3px 0 #000, 0 0 16px rgba(53,182,255,.8); }
+.theme-kudoken-shinobi .fp-jar-call { color: #04101f; background: linear-gradient(180deg, #dff3ff 0%, #35b6ff 100%); box-shadow: 0 0 0 2px #02060f, 0 3px 0 2px #000, 0 0 16px 2px rgba(53,182,255,.7); }
+.theme-kudoken-shinobi .fp-pay-rule { color: #cfeaff; text-shadow: 0 1px 0 #000; }
+.theme-kudoken-shinobi .fp-pay-foot { color: #9fd8ff; }
+.fp-theme-toggle { text-align: center; margin: 14px 0 0; }
+.fp-theme-toggle a { color: #35b6ff; font-weight: 800; font-size: 14px; text-decoration: none; }
+.theme-kudoken-shinobi .fp-theme-toggle a { color: #ff8cc8; }
