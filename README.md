@@ -2,11 +2,11 @@
 
 A reusable, themeable arcade reel-game platform.
 
-The first theme is **Fruity Puppy: Kudoken Reels**.
+The first theme is **Fruity Puppy: Kudoken Reels**. The second theme is **Kudoken Shinobi** (glowing blue tokens, ninjas, shinobi; Ipo is the wild card), selected with `?theme=shinobi`. Default remains Fruity Puppy.
 
 ## Current status
 
-- Extracted engine (`src/engine/`) + first theme (`src/themes/fruity-puppy.js`)
+- Extracted engine (`src/engine/`) + first theme (`src/themes/fruity-puppy.js`) + second theme (`src/themes/kudoken-shinobi.js`, assets in `public/assets/kudoken-shinobi/`)
 - 5 reels × 4 rows visual prototype
 - Demo-only evaluator (not a verified ways implementation)
 - Local demo credits and spins
@@ -32,8 +32,7 @@ This is a front-end demonstration only. It does **not** issue, transfer, or veri
 ## Next practical steps
 
 1. Wire the 12 approved symbol images into the Fruity Puppy theme.
-2. Add a second theme once the first is stable.
-3. Implement the documented spin-request boundary when a server exists.
+2. Implement the documented spin-request boundary when a server exists.
 
 ## Asset fallback notes
 
@@ -44,6 +43,7 @@ This is a front-end demonstration only. It does **not** issue, transfer, or veri
 ## Releases
 
 - **v0.1.0-fruity-puppy** — First verified Fruity Puppy theme. Engine extracted, 12 approved assets wired, production build and visual verification passed.
+- **Kudoken Shinobi theme** — Second theme added inside the engine workflow: shinobi symbols, dojo background, Shinobi host, Ipo wild card (repo-approved Ipo art). Open with `?theme=shinobi`; demo credits only, no real Kudokens.
 
 
 ## Reel animation (locked)
