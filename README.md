@@ -44,6 +44,7 @@ This is a front-end demonstration only. It does **not** issue, transfer, or veri
 
 - **v0.1.0-fruity-puppy** — First verified Fruity Puppy theme. Engine extracted, 12 approved assets wired, production build and visual verification passed.
 - **Kudoken Shinobi theme** — Second theme added inside the engine workflow: shinobi symbols, dojo background, Shinobi host, Ipo wild card (repo-approved Ipo art). Open with `?theme=shinobi`; demo credits only, no real Kudokens.
+- **Kudoken Shinobi win videos** — 8-second win video for every shinobi winner (Ipo wild card, Kudoken jackpot, Gold Mask, White Hood, Katana, Shuriken, Kunai, Red Mask), Blue Flame free spins, and a no-win "make your own luck" clip, in `public/assets/videos/shinobi-*.mp4`, mapped in `src/themes/kudoken-shinobi-videos.js`. Video selection in the engine is theme-driven (`theme.videos` config); Fruity Puppy defaults unchanged.
 
 
 ## Reel animation (locked)
