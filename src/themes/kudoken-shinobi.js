@@ -1,6 +1,8 @@
 // Kudoken Shinobi: second theme for the reel engine.
 // Glowing blue tokens, ninjas, shinobi. Ipo is the wild card.
 // Inspiration: kudoken.space. No fruit, no botanicals, no jar.
+import { SHINOBI_VIDEOS } from "./kudoken-shinobi-videos.js";
+
 const A = `${import.meta.env.BASE_URL}assets/kudoken-shinobi/`;
 
 export const kudokenShinobi = {
@@ -22,7 +24,7 @@ export const kudokenShinobi = {
   payFoot: "Payouts are demo KDU. Five Kudoken tokens in a row is the jackpot.",
   rareSymbolId: "kudoken",
   scatterChance: 0.02,
-  videos: false,
+  videos: SHINOBI_VIDEOS,
   symbols: [
     { id: "ipo-wild", name: "Ipo Wild Card", emoji: "🃏", color: "#ff55b9", type: "wild", role: "WILD", image: `${A}ipo-wild.jpg` },
     { id: "kudoken", name: "Kudoken", emoji: "🪙", color: "#35b6ff", type: "token", image: `${A}kudoken.webp` },
