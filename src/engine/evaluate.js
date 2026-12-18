@@ -21,6 +21,15 @@ export const PAYTABLE = {
   kdu: { 3: 8, 4: 20, 5: 50 },
   jar: { 3: 50, 4: 200, 5: 0 },
   "wild-storm": { 3: 25, 4: 75, 5: 200 },
+  // Kudoken Shinobi theme
+  kudoken: { 3: 50, 4: 200, 5: 1000 },
+  "ipo-wild": { 3: 25, 4: 75, 5: 200 },
+  goldmask: { 3: 15, 4: 40, 5: 100 },
+  whitehood: { 3: 12, 4: 30, 5: 80 },
+  katana: { 3: 8, 4: 20, 5: 50 },
+  shuriken: { 3: 6, 4: 15, 5: 40 },
+  kunai: { 3: 5, 4: 12, 5: 30 },
+  redmask: { 3: 4, 4: 10, 5: 25 },
 };
 
 export function evaluateDemo(grid, symbols) {
