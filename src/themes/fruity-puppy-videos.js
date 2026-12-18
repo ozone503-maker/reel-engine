@@ -14,13 +14,14 @@ export const VIDEOS = {
   freeSpins: "freespins-win.mp4",
   // "Spin again" video after a run of losing spins (see NO_WIN_STREAK).
   noWinStreak: "dontbesad-win.mp4",
-  // Free jar (5 jars in a row). Set a file name here to give it its own video.
-  jar: null,
+  // Free jar (5 jars in a row).
+  jar: "jar-win.mp4",
   // Intro (not shown at the moment).
   intro: "intro.mp4",
   // Per-symbol win videos, keyed by the symbol id in fruity-puppy.js.
   // When several symbols win at once, the biggest-paying one with a video plays.
   symbols: {
+    kdu: "kdu-win.mp4",
     ipo: "ipo-win.mp4",
     ruch: "ruch-win.mp4",
     fonk: "fonk-win.mp4",
