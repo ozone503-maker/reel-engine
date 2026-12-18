@@ -58,12 +58,16 @@ function VideoOverlay({ video, videoRef, onClose }) {
 }
 export function ReelGame({ theme }) {
   const symbols = theme.symbols;
-  const regulars = symbols.filter((s) => s.type === "character" || s.type === "botanical");
+  const regulars = symbols.filter((s) => ["character", "botanical", "shinobi", "weapon"].includes(s.type));
   const pickHot = () => [...regulars].sort(() => Math.random() - 0.5).slice(0, 5);
   const randomSymbol = (hot) => {
     if (Math.random() < 0.006) {
-      const jar = symbols.find((s) => s.id === "jar");
-      if (jar) return jar;
+      const rare = symbols.find((s) => s.id === (theme.rareSymbolId || "jar"));
+      if (rare) return rare;
+    }
+    if (theme.scatterChance && Math.random() < theme.scatterChance) {
+      const scatter = symbols.find((s) => s.type === "scatter");
+      if (scatter) return scatter;
     }
     if (Math.random() < 0.03) {
       const wild = symbols.find((s) => s.type === "wild");
@@ -96,7 +100,7 @@ export function ReelGame({ theme }) {
   const noWinStreakRef = useRef(0);
   const soundOnRef = useRef(false);
   soundOnRef.current = soundOn;
-  const playVideo = (file) => { const src = videoUrl(file); if (src) setWinVideo({ src, id: ++videoIdRef.current }); };
+  const playVideo = (file) => { if (theme.videos === false) return; const src = videoUrl(file); if (src) setWinVideo({ src, id: ++videoIdRef.current }); };
   // Music steps aside while a video plays its own soundtrack, then comes back.
   const prevVideoRef = useRef(null);
   useEffect(() => {
@@ -108,6 +112,7 @@ export function ReelGame({ theme }) {
   // no-win video on the first spin) and plays it muted for a moment. That unlocks the element
   // for later playback and lets the file download while the reels spin, so it is ready to play.
   function primeVideo(file) {
+    if (theme.videos === false) return;
     const v = videoRef.current;
     if (!v) return;
     if (!file && videoUnlockedRef.current) return;
@@ -309,7 +314,7 @@ export function ReelGame({ theme }) {
   return (
     <>
       <VideoOverlay video={winVideo || (showIntro ? { src: videoUrl(VIDEOS.intro), id: "intro" } : null)} videoRef={videoRef} onClose={() => { setWinVideo(null); setShowIntro(false); }} />
-    <main className={`fp ${isWin ? "is-win" : ""} ${spinning ? "is-spinning" : ""}`}>
+    <main className={`fp theme-${theme.id} ${isWin ? "is-win" : ""} ${spinning ? "is-spinning" : ""}`}>
       <div className="fp-scene" aria-hidden="true">
         <i className="fp-bg-cab c1" /><i className="fp-bg-cab c2" /><i className="fp-bg-cab c3" /><i className="fp-bg-cab c4" />
         <i className="fp-floor" />
@@ -317,6 +322,7 @@ export function ReelGame({ theme }) {
       <div className="fp-cab">
         <div className="fp-game">
         <header className="fp-top">
+          {theme.backgroundImage ? <img className="fp-art fp-bg-img" src={theme.backgroundImage} alt="" aria-hidden="true" /> : (
           <svg className="fp-art" viewBox="0 0 780 230" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
             <defs>
               <linearGradient id="fpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff9fd0" /><stop offset=".62" stopColor="#ff6fb8" /><stop offset="1" stopColor="#ff58a8" /></linearGradient>
@@ -390,8 +396,9 @@ export function ReelGame({ theme }) {
             <g className="spark"><use href="#fpSpark" transform="translate(196 28) scale(1.1)" /><use href="#fpSpark" transform="translate(150 132) scale(.8)" /><use href="#fpSpark" transform="translate(16 108) scale(.7)" /><use href="#fpSpark" transform="translate(222 108) scale(.6)" /><use href="#fpSpark" transform="translate(92 120) scale(.55)" /><use href="#fpSpark" transform="translate(690 120) scale(1)" /><use href="#fpSpark" transform="translate(760 60) scale(.7)" /><use href="#fpSpark" transform="translate(580 150) scale(.6)" /></g>
             <g className="dots"><circle cx="120" cy="150" r="3" /><circle cx="210" cy="64" r="3.5" /><circle cx="14" cy="22" r="2.5" /><circle cx="600" cy="110" r="3" /><circle cx="710" cy="40" r="3" /></g>
           </svg>
-          <img className="fp-ipo" src={`${import.meta.env.BASE_URL}assets/cabinet/ipo-cap.webp`} alt="Ipo" />
-          <div className="fp-lockup"><p className="fp-tag fp-tag-top">spin to win</p><h1 className="fp-logo"><span>Fruity</span> <span>Puppy</span></h1><p className="fp-tag fp-tag-bot">+ kudokens</p></div>
+          )}
+          <img className="fp-ipo" src={theme.hostImage || `${import.meta.env.BASE_URL}assets/cabinet/ipo-cap.webp`} alt={theme.hostAlt || "Ipo"} />
+          <div className="fp-lockup"><p className="fp-tag fp-tag-top">{theme.tagTop || "spin to win"}</p><h1 className="fp-logo">{(theme.logoLines || ["Fruity", "Puppy"]).map((line) => <span key={line}>{line}</span>)}</h1><p className="fp-tag fp-tag-bot">{theme.tagBot || "+ kudokens"}</p></div>
         </header>
 
         <div className="fp-body">
@@ -437,7 +444,7 @@ export function ReelGame({ theme }) {
 
         <section className="fp-pay" aria-labelledby="fp-pay-title">
           <h2 id="fp-pay-title" className="fp-pay-title">Prizes &amp; payouts</h2>
-          <p className="fp-jar-call">If you win a jar, screenshot it and send it to us!</p>
+          <p className="fp-jar-call">{theme.payCallout || "If you win a jar, screenshot it and send it to us!"}</p>
           <p className="fp-pay-rule">Match 3, 4 or 5 across, or 3 or 4 down. {wildSymbol?.name} is wild.{freeSpinSymbol && <span className="fp-rule-fs"> 4 {freeSpinSymbol.name} symbols anywhere = 6 spins, 5 = 10.</span>}</p>
           <div className="fp-pay-head" aria-hidden="true"><span /><span>3</span><span>4</span><span>5</span></div>
           <ul className="fp-pay-list">
@@ -456,7 +463,8 @@ export function ReelGame({ theme }) {
               </li>
             )}
           </ul>
-          <p className="fp-pay-foot">Payouts are demo {theme.currency}. 5 jars in a row wins a free jar of Fruity Puppy.</p>
+          <p className="fp-pay-foot">{theme.payFoot || `Payouts are demo ${theme.currency}. 5 jars in a row wins a free jar of Fruity Puppy.`}</p>
+          <p className="fp-theme-toggle">{theme.id === "kudoken-shinobi" ? <a href="?theme=fruity-puppy">Play Fruity Puppy</a> : <a href="?theme=shinobi">Play Kudoken Shinobi</a>}</p>
         </section>
       </div>
     </main>
