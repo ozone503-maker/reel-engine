@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createGameAudio } from "./audio.js";
 import { SymbolTile } from "./SymbolTile.jsx";
 import { evaluateDemo, PAYTABLE } from "./evaluate.js";
-import { VIDEOS, NO_WIN_STREAK, videoUrl } from "../themes/fruity-puppy-videos.js";
+import { VIDEOS as FRUITY_VIDEOS, NO_WIN_STREAK, videoUrl } from "../themes/fruity-puppy-videos.js";
 
 // One persistent <video> element. SPIN (a real tap) "unlocks" it once, so later win videos
 // can play with sound on iOS Safari and Android Chrome. If the browser still refuses sound,
@@ -58,6 +58,9 @@ function VideoOverlay({ video, videoRef, onClose }) {
 }
 export function ReelGame({ theme }) {
   const symbols = theme.symbols;
+  // Theme-driven win videos: a theme may pass its own config object,
+  // pass false to disable videos, or omit it for the Fruity Puppy defaults.
+  const VIDEOS = theme.videos === false ? null : (theme.videos || FRUITY_VIDEOS);
   const regulars = symbols.filter((s) => ["character", "botanical", "shinobi", "weapon"].includes(s.type));
   const pickHot = () => [...regulars].sort(() => Math.random() - 0.5).slice(0, 5);
   const randomSymbol = (hot) => {
@@ -100,7 +103,7 @@ export function ReelGame({ theme }) {
   const noWinStreakRef = useRef(0);
   const soundOnRef = useRef(false);
   soundOnRef.current = soundOn;
-  const playVideo = (file) => { if (theme.videos === false) return; const src = videoUrl(file); if (src) setWinVideo({ src, id: ++videoIdRef.current }); };
+  const playVideo = (file) => { if (!VIDEOS) return; const src = videoUrl(file); if (src) setWinVideo({ src, id: ++videoIdRef.current }); };
   // Music steps aside while a video plays its own soundtrack, then comes back.
   const prevVideoRef = useRef(null);
   useEffect(() => {
@@ -112,7 +115,7 @@ export function ReelGame({ theme }) {
   // no-win video on the first spin) and plays it muted for a moment. That unlocks the element
   // for later playback and lets the file download while the reels spin, so it is ready to play.
   function primeVideo(file) {
-    if (theme.videos === false) return;
+    if (!VIDEOS) return;
     const v = videoRef.current;
     if (!v) return;
     if (!file && videoUnlockedRef.current) return;
@@ -125,6 +128,7 @@ export function ReelGame({ theme }) {
   }
   // Same choice the reveal makes below, decided up front so the file can buffer during the spin.
   function chooseVideo(finalGrid, noWinStreak) {
+    if (!VIDEOS) return null;
     const result = evaluateDemo(finalGrid, symbols);
     const wins = result.wins || [];
     const free = result.freeSpinsAwarded || 0;
@@ -208,9 +212,11 @@ export function ReelGame({ theme }) {
       }));
       // Pick the video for this result (view layer only).
       const isAnyWin = wins.length > 0 || free > 0 || freeJar;
-      const symbolWins = wins.filter((w) => VIDEOS.symbols[w.symbol?.id]).sort((a, b) => b.reward - a.reward);
+      const symbolWins = VIDEOS ? wins.filter((w) => VIDEOS.symbols[w.symbol?.id]).sort((a, b) => b.reward - a.reward) : [];
       if (isAnyWin) {
         noWinStreakRef.current = 0;
+        if (!VIDEOS) { /* videos disabled for this theme */ }
+        else
         if (freeJar && VIDEOS.jar) playVideo(VIDEOS.jar);
         else if (hasWildInWin) playVideo(VIDEOS.wild);
         else if (free > 0) playVideo(VIDEOS.freeSpins);
@@ -219,7 +225,7 @@ export function ReelGame({ theme }) {
         noWinStreakRef.current += 1;
         if (noWinStreakRef.current >= NO_WIN_STREAK) {
           noWinStreakRef.current = 0;
-          playVideo(VIDEOS.noWinStreak);
+          if (VIDEOS) playVideo(VIDEOS.noWinStreak);
         }
       }
       setCredits((n) => n + payout);
@@ -313,7 +319,7 @@ export function ReelGame({ theme }) {
 
   return (
     <>
-      <VideoOverlay video={winVideo || (showIntro ? { src: videoUrl(VIDEOS.intro), id: "intro" } : null)} videoRef={videoRef} onClose={() => { setWinVideo(null); setShowIntro(false); }} />
+      <VideoOverlay video={winVideo || (showIntro ? { src: videoUrl(VIDEOS?.intro), id: "intro" } : null)} videoRef={videoRef} onClose={() => { setWinVideo(null); setShowIntro(false); }} />
     <main className={`fp theme-${theme.id} ${isWin ? "is-win" : ""} ${spinning ? "is-spinning" : ""}`}>
       <div className="fp-scene" aria-hidden="true">
         <i className="fp-bg-cab c1" /><i className="fp-bg-cab c2" /><i className="fp-bg-cab c3" /><i className="fp-bg-cab c4" />
